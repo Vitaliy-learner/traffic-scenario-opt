@@ -53,11 +53,11 @@ Both strategies minimize $E$ via Bayesian Optimization (Optuna, Tree-structured 
 
 **Unified strategy.** A single configuration is optimized against the full 20-hour trajectory:
 
-$$ \theta^{*}_{\text{unified}} = \arg\min_{\theta} E(\theta) $$
+$$ \theta^{\star}_{\text{unified}} = \arg\min_{\theta} E(\theta) $$
 
 **Staged strategy.** The 20-hour horizon is partitioned into 17 segments belonging to 5 pattern types, $\mathcal{P} = \{\text{morning}, \text{evening}, \text{grechani}, \text{mixed}, \text{random}\}$. Each type's configuration is optimized **sequentially**, with all previously tuned types held fixed at their current best and untuned types held at a shared baseline configuration:
 
-$$ \theta^{*}_{p} = \arg\min_{\theta} E\big(\theta^{*}_{1}, \dots, \theta^{*}_{p-1}, \theta, \theta_{\text{base}}, \dots\big), \qquad p \in \mathcal{P} $$
+$$ \theta^{\star}_{p} = \arg\min_{\theta} E\big(\theta^{\star}_{1}, \dots, \theta^{\star}_{p-1}, \theta, \theta_{\text{base}}, \dots\big), \qquad p \in \mathcal{P} $$
 
 in the fixed order `morning -> evening -> grechani -> mixed -> random`. A stage's result is only kept if it improves on the running best for that type; otherwise the type falls back to the shared baseline. During simulation, the active phase configuration is switched between types via TraCI mid-run, at the scheduled transition times, rather than being fixed for the whole simulation.
 
