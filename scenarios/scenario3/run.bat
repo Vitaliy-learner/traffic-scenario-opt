@@ -1,0 +1,1 @@
+sumo-gui -c osm.khm.sumocfg   --tripinfo-output.write-unfinished  --no-warnings true  --random false --default.speeddev 0  --seed 42

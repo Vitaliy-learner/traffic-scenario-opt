@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2024-07-22 10:59:46 by Eclipse SUMO netedit Version 1.19.0
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- VTypes -->
+    <vType id="veh_#3282F6"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="50,130,246"/>
+    <vType id="veh_#3580BB"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="53,128,187"/>
+    <vType id="veh_#367E7F"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="54,126,127"/>
+    <vType id="veh_#377D22"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="55,125,34"/>
+    <vType id="veh_#56C8C9"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="86,220,201"/>
+    <vType id="veh_#732BF5"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="115,43,245"/>
+    <vType id="veh_#79D3FF"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="121,211,255"/>
+    <vType id="veh_#7E84F7"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="126,132,247"/>
+    <vType id="veh_#9FFCFD"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="159,252,253"/>
+    <vType id="veh_#A1FB8E"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="161,251,142"/>
+    <vType id="veh_#CFCB3D"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="207,203,61"/>
+    <vType id="veh_#EA3FF7"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="234,63,247"/>
+    <vType id="veh_#EB3324"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="235,51,36"/>
+    <vType id="veh_#EE8AF8"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="238,138,248"/>
+    <vType id="veh_#F08784"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="240,135,132"/>
+    <vType id="veh_#FFFD55"  emissionClass="HBEFA4/PC_petrol_Euro-4" color="255,253,83"/>
+	<vType id="veh_#3282F61" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="50,130,246"/>
+    <vType id="veh_#3580BB1" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="53,128,187"/>
+    <vType id="veh_#367E7F1" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="54,126,127"/>
+    <vType id="veh_#377D221" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="55,125,34"/>
+    <vType id="veh_#56C8C91" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="86,220,201"/>
+    <vType id="veh_#732BF51" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="115,43,245"/>
+    <vType id="veh_#79D3FF1" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="121,211,255"/>
+    <vType id="veh_#7E84F71" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="126,132,247"/>
+    <vType id="veh_#9FFCFD1" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="159,252,253"/>
+    <vType id="veh_#A1FB8E1" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="161,251,142"/>
+    <vType id="veh_#CFCB3D1" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="207,203,61"/>
+    <vType id="veh_#EA3FF71" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="234,63,247"/>
+    <vType id="veh_#EB33241" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="235,51,36"/>
+    <vType id="veh_#EE8AF81" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="238,138,248"/>
+    <vType id="veh_#F087841" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="240,135,132"/>
+    <vType id="veh_#FFFD551" emissionClass="HBEFA4/PC_petrol_Euro-4"  color="255,253,83"/>
+</routes>

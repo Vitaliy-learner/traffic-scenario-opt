@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+
+# regenerable SUMO run outputs
+osm.khm.output.tripinfo.xml
+*.output.tripinfo.xml
+tripinfo_*.xml
+
+# scratch / logs
+*.log
+optuna_journal*
