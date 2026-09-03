@@ -35,9 +35,6 @@ We optimize traffic-light phase durations in a microscopic SUMO simulation to mi
 - [Usage](#usage)
 - [Results](#results)
 - [Baselines](#baselines)
-- [Reproducibility Notes](#reproducibility-notes)
-- [Limitations](#limitations)
-- [Citation](#citation)
 
 ---
 
