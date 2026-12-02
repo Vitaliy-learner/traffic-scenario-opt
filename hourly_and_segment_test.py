@@ -58,12 +58,12 @@ SCHEDULE_S2 = [
 
 SCENARIOS = {
     1: {
-        "sumo_dir": "sumo_scenario1" if os.path.isdir(os.path.join(BASE_DIR, "sumo_scenario1")) else "sumo_full",
+        "sumo_dir": os.path.join("scenarios", "scenario1"),
         "schedule": SCHEDULE_S1,
         "unified_values": [80, 35, 85, 30, 40, 35, 65, 20, 50, 60, 20, 85, 40, 85, 30, 50, 25, 90, 30, 55, 45],
     },
     2: {
-        "sumo_dir": "sumo_scenario2",
+        "sumo_dir": os.path.join("scenarios", "scenario2"),
         "schedule": SCHEDULE_S2,
         "unified_values": [65, 20, 85, 30, 50, 35, 35, 20, 60, 25, 25, 50, 25, 65, 40, 55, 55, 70, 20, 45, 60],
     },

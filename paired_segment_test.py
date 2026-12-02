@@ -5,7 +5,7 @@
 # a paired test over the 17 SCHEDULE time segments.
 #
 # Both configurations are run once through
-# run_full_scenario_with_phases on sumo_full (the same pipeline).
+# run_full_scenario_with_phases on scenarios/scenario1 (the same pipeline).
 # From each run's tripinfo, every vehicle's CO2 is assigned to a
 # segment by its departure time (depart) — trip duration (minutes) is
 # orders of magnitude smaller than a segment's duration (an hour or
@@ -24,7 +24,7 @@ from scipy import stats
 from run_full_scenario import SCHEDULE, run_full_scenario_with_phases
 from sumo_runner import BASE_DIR, SIMULATION_TIME_LIMIT
 
-WORK_DIR = "sumo_full"
+WORK_DIR = os.path.join("scenarios", "scenario1")
 
 STAGE_MAP = {
     "morning":  "morning",

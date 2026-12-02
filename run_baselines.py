@@ -1,6 +1,6 @@
 # run_baselines.py
 #
-# Two control (non-BO) runs of the full 20-hour scenario (sumo_full)
+# Two control (non-BO) runs of the full 20-hour scenario (scenarios/scenarioN)
 # for comparison with the Bayesian Optimization results:
 #
 #   fixed    — original OSM phase durations, minDur=maxDur=duration
@@ -30,7 +30,9 @@ from sumo_runner import (
     print_current_phases,
 )
 
-WORK_DIR = "sumo_full"
+def scenario_dir(scenario: int) -> str:
+    """Folder of the scenario files, relative to the repository root."""
+    return os.path.join("scenarios", f"scenario{scenario}")
 
 # =========================================================
 # READ THE ORIGINAL DURATIONS FROM THE PRISTINE TEMPLATE
@@ -133,18 +135,19 @@ def write_net_file(
 
 def run_baseline(
     mode: str,
+    scenario: int = 1,
     min_dur: int = 20,
     max_dur: int = 90,
     seed: int | None = None,
     speeddev: float | None = None,
 ) -> float:
 
-    paths = get_paths(WORK_DIR)
+    paths = get_paths(scenario_dir(scenario))
 
     original_values = write_net_file(paths, mode, min_dur, max_dur)
 
     print(f"\n{'=' * 60}")
-    print(f"BASELINE RUN — mode: {mode}")
+    print(f"BASELINE RUN — mode: {mode}, scenario {scenario}")
     if mode == "actuated":
         print(f"minDur={min_dur}  maxDur={max_dur}")
     print(f"{'=' * 60}")
@@ -217,18 +220,19 @@ if __name__ == "__main__":
              "actuated = original durations as target, minDur/maxDur=20/90; "
              "both = run sequentially",
     )
+    parser.add_argument("--scenario", type=int, default=1, choices=[1, 2, 3])
     args = parser.parse_args()
 
     results = {}
 
     if args.mode in ("fixed", "both"):
-        results["fixed"] = run_baseline("fixed")
+        results["fixed"] = run_baseline("fixed", scenario=args.scenario)
 
     if args.mode in ("actuated", "both"):
-        results["actuated"] = run_baseline("actuated", min_dur=20, max_dur=90)
+        results["actuated"] = run_baseline("actuated", scenario=args.scenario, min_dur=20, max_dur=90)
 
     print(f"\n{'=' * 60}")
-    print("SUMMARY")
+    print(f"SUMMARY (scenario {args.scenario})")
     print(f"{'=' * 60}")
     for mode, co2 in results.items():
         print(f"{mode:>10}: {co2:.2f}")

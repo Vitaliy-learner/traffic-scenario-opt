@@ -43,7 +43,8 @@ from sumo_runner import (
 # =========================================================
 
 SEED_NO  = 256
-WORK_DIR = "sumo_full"
+SCENARIO = 1                  # 1 | 2 | 3
+WORK_DIR = os.path.join("scenarios", f"scenario{SCENARIO}")
 
 N_PARAMS  = expected_param_count()          # 21 phases
 N_TRIALS  = 100

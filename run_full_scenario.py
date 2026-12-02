@@ -61,6 +61,50 @@ SCHEDULE = [
     (h(19.00), "random4"),   # 19:00 - 20:00
 ]
 
+# Scenarios 2 and 3: the same 17 demand segments in a different chronological order.
+# SCHEDULE above is the Scenario 1 schedule (kept under this name for compatibility).
+SCHEDULE_S2 = [
+    (h(0.00),   "evening"),   # 00:00 - 01:30
+    (h(1.50),   "morning"),   # 01:30 - 03:00
+    (h(3.00),   "grechani"),  # 03:00 - 04:00
+    (h(4.00),   "random3"),   # 04:00 - 05:00
+    (h(5.00),   "evening"),   # 05:00 - 06:00
+    (h(6.00),   "morning"),   # 06:00 - 07:20
+    (h(7.333),  "grechani"),  # 07:20 - 08:20
+    (h(8.333),  "random1"),   # 08:20 - 09:20
+    (h(9.333),  "evening"),   # 09:20 - 10:40
+    (h(10.667), "grechani"),  # 10:40 - 11:40
+    (h(11.667), "all"),       # 11:40 - 13:10
+    (h(13.167), "random4"),   # 13:10 - 14:10
+    (h(14.167), "grechani"),  # 14:10 - 15:10
+    (h(15.167), "morning"),   # 15:10 - 16:40
+    (h(16.667), "random2"),   # 16:40 - 17:40
+    (h(17.667), "evening"),   # 17:40 - 19:00
+    (h(19.00),  "grechani"),  # 19:00 - 20:00
+]
+
+SCHEDULE_S3 = [
+    (h(0.00),   "grechani"),  # 00:00 - 01:00
+    (h(1.00),   "morning"),   # 01:00 - 02:30
+    (h(2.50),   "random2"),   # 02:30 - 03:30
+    (h(3.50),   "evening"),   # 03:30 - 05:00
+    (h(5.00),   "grechani"),  # 05:00 - 06:00
+    (h(6.00),   "random1"),   # 06:00 - 07:00
+    (h(7.00),   "evening"),   # 07:00 - 08:00
+    (h(8.00),   "grechani"),  # 08:00 - 09:00
+    (h(9.00),   "morning"),   # 09:00 - 10:20
+    (h(10.333), "random3"),   # 10:20 - 11:20
+    (h(11.333), "all"),       # 11:20 - 12:50
+    (h(12.833), "evening"),   # 12:50 - 14:10
+    (h(14.167), "grechani"),  # 14:10 - 15:10
+    (h(15.167), "random4"),   # 15:10 - 16:10
+    (h(16.167), "morning"),   # 16:10 - 17:40
+    (h(17.667), "evening"),   # 17:40 - 19:00
+    (h(19.00),  "grechani"),  # 19:00 - 20:00
+]
+
+SCHEDULES = {1: SCHEDULE, 2: SCHEDULE_S2, 3: SCHEDULE_S3}
+
 # =========================================================
 # BEST VALUES (for running as a standalone script)
 # =========================================================
@@ -186,25 +230,31 @@ def prepare_net_file(values: list[int], sumo_dir: str) -> None:
 
 def run_full_scenario_with_phases(
     phases: dict[str, list[int]],
-    sumo_dir: str = "sumo_full",
+    sumo_dir: str = os.path.join("scenarios", "scenario1"),
     switch_delay: int = SWITCH_DELAY,
     seed: int | None = None,
     speeddev: float | None = None,
+    schedule: list[tuple[int, str]] | None = None,
 ) -> float:
     """
     Runs the full scenario while switching phases.
     phases: dict {stage_name: list_of_values}
+
+    schedule: switching schedule, e.g. SCHEDULES[scenario]; if not given,
+    the module-level SCHEDULE (Scenario 1) is used.
 
     seed/speeddev: if given, enable stochasticity (Monte Carlo over
     seeds), replacing the standard deterministic mode ("--random false",
     "--default.speeddev 0"). If not given, behavior is unchanged.
     """
 
+    sched = SCHEDULE if schedule is None else schedule
+
     sumo_config   = os.path.join(BASE_DIR, sumo_dir, "osm.khm.sumocfg")
     tripinfo_file = os.path.join(BASE_DIR, sumo_dir, "osm.khm.output.tripinfo.xml")
 
     # initial phases from net.xml
-    first_stage = SCHEDULE[0][1]
+    first_stage = sched[0][1]
     prepare_net_file(phases[first_stage], sumo_dir)
 
     print(f"\n[00:00] Initial stage: {first_stage}")
@@ -237,7 +287,7 @@ def run_full_scenario_with_phases(
     traci.start(sumo_cmd)
 
     schedule_index = 1
-    current_stage  = SCHEDULE[0][1]
+    current_stage  = sched[0][1]
 
     try:
         while (
@@ -247,11 +297,11 @@ def run_full_scenario_with_phases(
             current_time = traci.simulation.getTime()
 
             if (
-                schedule_index < len(SCHEDULE)
-                and current_time >= SCHEDULE[schedule_index][0] + switch_delay
+                schedule_index < len(sched)
+                and current_time >= sched[schedule_index][0] + switch_delay
             ):
-                next_stage  = SCHEDULE[schedule_index][1]
-                switch_sec  = SCHEDULE[schedule_index][0] + switch_delay
+                next_stage  = sched[schedule_index][1]
+                switch_sec  = sched[schedule_index][0] + switch_delay
                 hh = int(switch_sec) // 3600
                 mm = (int(switch_sec) % 3600) // 60
 

@@ -20,7 +20,7 @@ import traceback
 import optuna
 from optuna.samplers import TPESampler
 
-from run_full_scenario import run_full_scenario_with_phases
+from run_full_scenario import SCHEDULES, run_full_scenario_with_phases
 from sumo_runner import expected_param_count, print_current_phases
 
 # =========================================================
@@ -33,7 +33,8 @@ SEED_NO = 256
 # "morning" | "evening" | "grechani" | "all" | "random"
 OPTIMIZE_STAGE = "random"
 
-WORK_DIR = "sumo_scenario2"
+SCENARIO = 2                  # 1 | 2 | 3
+WORK_DIR = os.path.join("scenarios", f"scenario{SCENARIO}")
 
 # Phase switch delay in seconds (0 = exactly on schedule)
 SWITCH_DELAY = 0
@@ -43,10 +44,10 @@ SWITCH_DELAY = 0
 # =========================================================
 
 BASE_DIR         = os.path.dirname(os.path.abspath(__file__))
-BEST_PHASES_FILE = os.path.join(BASE_DIR, "best_phases_staged_scenario2_SWITCHDELAY.json")
+BEST_PHASES_FILE = os.path.join(BASE_DIR, f"best_phases_staged_scenario{SCENARIO}_SWITCHDELAY.json")
 HISTORY_FILE     = os.path.join(
     BASE_DIR,
-    f"runs_staged_{OPTIMIZE_STAGE}_{SEED_NO}_scenario2_SWITCHDELAY.jsonl"
+    f"runs_staged_{OPTIMIZE_STAGE}_{SEED_NO}_scenario{SCENARIO}_SWITCHDELAY.jsonl"
 )
 
 # =========================================================
@@ -277,6 +278,8 @@ def main():
 
     print("=" * 50)
     print(f"STAGED OPTIMIZATION — step: {OPTIMIZE_STAGE}")
+    print(f"Scenario:     {SCENARIO} ({WORK_DIR}), {len(SCHEDULES[SCENARIO])} segments, "
+          f"first stage '{SCHEDULES[SCENARIO][0][1]}'")
     print(f"Seed:         {SEED_NO}")
     print(f"Switch delay: {SWITCH_DELAY}s")
     print(f"History file: {HISTORY_FILE}")
@@ -330,6 +333,7 @@ def main():
                 full_phases,
                 sumo_dir=WORK_DIR,
                 switch_delay=SWITCH_DELAY,
+                schedule=SCHEDULES[SCENARIO],   # switching schedule of this scenario
             )
         except Exception:
             print("SIMULATION FAILED")

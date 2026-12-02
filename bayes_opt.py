@@ -16,7 +16,8 @@ from sumo_runner import run_simulation, expected_param_count
 # =========================================================
 
 SEED_NO  = 256
-WORK_DIR = "sumo_scenario1"   # folder with the scenario files (sumo, sumo1, sumo2...)
+SCENARIO = 1                  # 1 | 2 | 3
+WORK_DIR = os.path.join("scenarios", f"scenario{SCENARIO}")   # folder with the scenario files
 
 # =========================================================
 # PATHS
@@ -26,7 +27,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 HISTORY_FILE = os.path.join(
     BASE_DIR,
-    f"runs_{WORK_DIR}_{SEED_NO}.jsonl"
+    f"runs_sumo_scenario{SCENARIO}_{SEED_NO}.jsonl"
 )
 
 # =========================================================

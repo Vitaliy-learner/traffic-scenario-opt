@@ -35,6 +35,9 @@ We optimize traffic-light phase durations in a microscopic SUMO simulation to mi
 - [Usage](#usage)
 - [Results](#results)
 - [Baselines](#baselines)
+- [Reproducibility Notes](#reproducibility-notes)
+- [Limitations](#limitations)
+- [Citation](#citation)
 
 ---
 
@@ -72,11 +75,12 @@ scenarios/
   scenario2/             ...                                Scenario 2
   scenario3/             ...                                Scenario 3
 sumo_runner.py          Base engine: network I/O, tripinfo parsing, unified run
-run_full_scenario.py    Runs a full scenario, switching phases at runtime via TraCI
+run_full_scenario.py    Runs a full scenario, switching phases at runtime via TraCI (SCHEDULES[1..3])
 bayes_opt.py            BO search - unified strategy
 bayes_opt_staged.py     BO search - one staged-pipeline stage at a time
 bayes_opt_actuated.py   BO search over an adaptive (min/max duration) regime
 run_baselines.py        Non-BO control runs (fixed-plan, actuated defaults)
+run_adaptive_baselines.py  Adaptive control runs via TraCI (Max-Pressure, SOTL-request)
 paired_segment_test.py  Paired t-test / Wilcoxon over the 17 scenario segments
 hourly_and_segment_test.py  Batch re-simulation + per-segment / per-hour aggregation
 make_charts.py          Figure generation
@@ -107,9 +111,10 @@ set LIBSUMO_AS_TRACI=1
 ## Usage
 
 ```bash
-python bayes_opt.py            # unified search (edit WORK_DIR / SEED_NO in the file)
-python bayes_opt_staged.py     # one staged-pipeline stage (edit OPTIMIZE_STAGE)
-python run_baselines.py both   # fixed-plan and actuated control runs
+python bayes_opt.py            # unified search (edit SCENARIO / SEED_NO in the file)
+python bayes_opt_staged.py     # one staged-pipeline stage (edit SCENARIO / OPTIMIZE_STAGE)
+python run_baselines.py both --scenario 1   # fixed-plan and actuated control runs
+python run_adaptive_baselines.py both --scenario 1   # Max-Pressure and SOTL control runs
 python paired_segment_test.py  # paired significance test, Scenario 1
 ```
 
@@ -131,10 +136,12 @@ The staged advantage is not uniform across pattern types: in Scenario 1, 5 of th
 
 ## Baselines
 
-Two additional control conditions are included for context, though they are not the focus of this repository:
+Additional control conditions are included for context, though they are not the focus of this repository:
 
 - **Fixed-plan** (`run_baselines.py fixed`) - the original OSM-derived phase durations, applied with no adaptation whatsoever, for the whole scenario.
 - **Actuated** (`run_baselines.py actuated`) - the same durations used as SUMO's standard gap-based actuated control target, with `minDur=20` / `maxDur=90`, letting the controller stretch or shorten each phase based on real-time detector occupancy.
+- **Max-Pressure** (`run_adaptive_baselines.py maxpressure`) - phase selection via TraCI: every 5 s after a 20 s minimum green, each signal switches to the green phase with the largest pressure (vehicles on the incoming minus the outgoing lanes of its movements) if it exceeds the pressure of the current phase; green is ended after 90 s at the latest. The original intermediate phases are kept.
+- **SOTL-request** (`run_adaptive_baselines.py sotl`) - self-organizing control via TraCI: during green, a counter accumulates the vehicles within 80 m of the stop line on the red approaches; after a 20 s minimum green the signal advances to the next phase of its cycle when the counter reaches 50 veh·s, or after 90 s. SUMO's built-in `sotl_*` programs are not used because they require phase annotations that the OSM-derived network does not provide.
 - **BO-tuned actuated** (`bayes_opt_actuated.py`) - a separate experiment that lets Bayesian Optimization search the actuated `minDur`/`maxDur` bounds directly (42 parameters), to see whether BO can improve on the untouched actuated defaults.
 
 These are useful as external reference points for how far a fixed-time BO plan is from a genuinely adaptive controller, but the primary comparison this repository is built to support is unified vs. staged, both under the same fixed-duration regime.
